@@ -432,6 +432,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		// Voidwyrm: ['Mutagen'],
 		CrystalWyvern: ['Primal Crystal'],
 		Magmasaur: ['Ambergris', 'Sulfur'],
+		Insectivore: ['Chitin', 'Kibble'],
 		Gargantar: ['Stone', 'Clay', 'Sulfur'], //Rock Elemental diet. Its tamed inventory whitelists all three, so babies auto-eat them
 		RockDrake: ['Nameless Venom'],
 		BloodStalker: ['Blood Pack', 'Raw Meat (Carrion)', 'Raw Fish Meat (Carrion)'],
@@ -1308,6 +1309,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			food: 1500.0
 		},
 
+		Enigmasaur: { //ASA (internal name Chameleon), wild on Ragnarok and Valguero. Values from the game files, build 27425485. Insectivore settings: Chitin and Kibble
+			birthtype: "Incubation",
+			type: "Insectivore",
+			basefoodrate: 0.001852,
+			babyfoodrate: 25.5,
+			extrababyfoodrate: 20.0,
+			agespeed: 0.000003,
+			agespeedmult: 2.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 4.5,
+			weight: 300.0,
+			food: 2000.0
+		},
+
 		Equus: { //
 			birthtype: "Gestation",
 			type: "Herbivore",
@@ -1687,6 +1702,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			food: 6000.0
 		},
 		
+		Khoron: { //ASA Dragontopia (internal name DracoHydra). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
+			birthtype: "Incubation",
+			type: "Carnivore",
+			basefoodrate: 0.000185,
+			babyfoodrate: 13.0,
+			extrababyfoodrate: 3.0,
+			agespeed: 0.000003,
+			agespeedmult: 1.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 400.0,
+			food: 1800.0
+		},
+
 		Lumina: { //ASA Dragontopia - cold dragon, warm twin is Umbra
 			birthtype: "Incubation",
 			type: "Carnivore",
@@ -2007,6 +2036,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			foodtamed: 0.15
 		},
 		
+		Nanuqo: { //ASA Dragontopia - ice dragon (internal name ClassicDragon_Ice). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
+			birthtype: "Incubation",
+			type: "Carnivore",
+			basefoodrate: 0.000185,
+			babyfoodrate: 13.0,
+			extrababyfoodrate: 3.0,
+			agespeed: 0.000003,
+			agespeedmult: 1.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 575.0,
+			food: 1650.0
+		},
+
 		Onyc: { //
 			birthtype: "Gestation",
 			type: "Carnivore",
@@ -2280,6 +2323,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			food: 4000.0
 		},
 
+		Pyraxus: { //ASA Dragontopia - fire dragon (internal name ClassicDragon_Fire). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
+			birthtype: "Incubation",
+			type: "Carnivore",
+			basefoodrate: 0.000185,
+			babyfoodrate: 13.0,
+			extrababyfoodrate: 3.0,
+			agespeed: 0.000003,
+			agespeedmult: 1.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 515.0,
+			food: 1650.0
+		},
+
 		Pyromane: { // NEW
 			birthtype: "Gestation",
 			type: "Carnivore",
@@ -2296,6 +2353,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 				"Raw Meat": 0.5,
 				"Cooked Meat": 2.0
 			}
+		},
+
+		Qilin: { //ASA Dragontopia. Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
+			birthtype: "Incubation",
+			type: "Herbivore",
+			basefoodrate: 0.000185,
+			babyfoodrate: 13.0,
+			extrababyfoodrate: 3.0,
+			agespeed: 0.000003,
+			agespeedmult: 1.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 400.0,
+			food: 1800.0
 		},
 
 		Quetzalcoatlus: { //
@@ -2471,6 +2542,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			weight: 100.0,
 			food: 450.0,
 			foodtamed: 0.15
+		},
+
+		Silvanor: { //ASA Dragontopia - grass dragon (internal name ClassicDragon_Grass). Its settings zero out every meat: a herbivore. Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
+			birthtype: "Incubation",
+			type: "Herbivore",
+			basefoodrate: 0.000185,
+			babyfoodrate: 13.0,
+			extrababyfoodrate: 3.0,
+			agespeed: 0.000003,
+			agespeedmult: 1.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 575.0,
+			food: 1600.0
 		},
 
 		Sinomacrops: { //
@@ -2732,6 +2817,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			foodtamed: 0.15
 		},
 
+		Vitryon: { //ASA Dragontopia - crystal dragon (internal name ClassicDragon_Crystal). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
+			birthtype: "Incubation",
+			type: "Carnivore",
+			basefoodrate: 0.000185,
+			babyfoodrate: 13.0,
+			extrababyfoodrate: 3.0,
+			agespeed: 0.000003,
+			agespeedmult: 1.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 450.0,
+			food: 1650.0
+		},
+
 		Vulture: { //
 			birthtype: "Incubation",
 			type: "Vulture",
@@ -2788,6 +2887,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			food: 1800.0
 		},
 
+		Xeranox: { //ASA Dragontopia (internal name XWing). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
+			birthtype: "Incubation",
+			type: "Carnivore",
+			basefoodrate: 0.000185,
+			babyfoodrate: 13.0,
+			extrababyfoodrate: 3.0,
+			agespeed: 0.000003,
+			agespeedmult: 1.0,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 550.0,
+			food: 2100.0
+		},
+
 		Xiphactinus: { //
 			birthtype: "Incubation",
 			type: "Carnivore",
@@ -2829,6 +2942,25 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			eggspeedmult: 1.0,
 			weight: 500.0,
 			food: 3000.0
+		},
+
+		Zuffin: { //ASA Dragontopia shoulder dragon (internal name DracoPorcupine). Values from the game files, build 27425485. Same food table as Drakeling (Carnivore_Tiny: raw meat x0.5, cooked x2)
+			birthtype: "Incubation",
+			type: "Carnivore",
+			basefoodrate: 0.001543,
+			babyfoodrate: 25.5,
+			extrababyfoodrate: 20.0,
+			agespeed: 0.000003,
+			agespeedmult: 3.7,
+			eggspeed: 0.005556,
+			eggspeedmult: 1.0,
+			weight: 200.0,
+			food: 1200.0,
+			foodtamed: 0.15,
+			foodmultipliers: {
+				"Raw Meat": 0.5,
+				"Cooked Meat": 2.0
+			}
 		}
 
 	}
