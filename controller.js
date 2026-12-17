@@ -3215,9 +3215,11 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		$scope.maeguana={points: 0, stacks: emptystacks()};
 	}
 
-	//The Maeguana section folds away under its title, for anyone who has none. Kept on the
-	//maeguana object so it is saved with its trough. Never chosen yet: closed, unless it
-	//already holds something. Folding only hides the rows - its food still counts.
+	//The Maeguana section folds away under its title, and folded means there is no Maeguana:
+	//its stacks are left out (kept, for when it is opened again) and babies under 10% are
+	//taken as hand-fed, from the trough's food - the calculator's original convention. Kept
+	//on the maeguana object so it is saved with its trough. Never chosen yet: closed, unless
+	//it already holds something.
 	$scope.maeguanaholdsfood=function() {
 		for (var food in $scope.maeguana.stacks) {
 			if ($scope.maeguana.stacks[food]>0) {
@@ -3231,6 +3233,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 	}
 	$scope.togglemaeguana=function() {
 		$scope.maeguana.collapsed=!$scope.maeguana.collapsed;
+		$scope.troughcalc(); //Folded or not changes who eats from where
 	}
 
 	$scope.savetrough=function() {
@@ -3881,10 +3884,12 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		for (var food in $scope.troughstacks) {
 			$scope.troughstacks[food]=result.remaining.trough[food] || 0;
 		}
-		for (var food in $scope.maeguana.stacks) {
-			$scope.maeguana.stacks[food]=result.remaining.maeguana[food] || 0;
+		if (!$scope.maeguana.collapsed) {
+			for (var food in $scope.maeguana.stacks) {
+				$scope.maeguana.stacks[food]=result.remaining.maeguana[food] || 0;
+			}
 		}
-		var asleep=$scope.troughsim($scope.elapsed.undo.creaturelist, $scope.elapsed.undo.troughstacks, $scope.troughtypes[$scope.settings.troughtype], {points: $scope.maeguana.points, stacks: $scope.elapsed.undo.maeguanastacks}, {duration: seconds, stasis: true});
+		var asleep=$scope.troughsim($scope.elapsed.undo.creaturelist, $scope.elapsed.undo.troughstacks, $scope.troughtypes[$scope.settings.troughtype], {points: $scope.maeguana.points, stacks: $scope.elapsed.undo.maeguanastacks, collapsed: $scope.maeguana.collapsed}, {duration: seconds, stasis: true});
 		var stasis=[];
 		for (var food in result.remaining.maeguana) {
 			var most=asleep.remaining.maeguana[food] || 0;
@@ -3966,7 +3971,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 	$scope.requirementscalc=function() {
 		var run=++requirementsrun;
 		var fields=[];
-		var sources={trough: $scope.troughstacks, maeguana: $scope.maeguana.stacks};
+		var sources={trough: $scope.troughstacks, maeguana: $scope.maeguana.collapsed ? {} : $scope.maeguana.stacks};
 		$scope.requirements={trough: {}, maeguana: {}};
 		if (!$scope.creaturelist.length) {
 			return;
@@ -4009,7 +4014,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			//field only from 10% on - under that they cannot reach it, which is the Maeguana's
 			//job (and shows in the starvation lines).
 			var starving=$scope.troughsim(creaturelist, tr, troughmultiplier, mg, {survival: true, counts: function(c, maturation) {
-				return c.foods.indexOf(food)>-1 && (source=='maeguana' || maturation>=0.1);
+				return c.foods.indexOf(food)>-1 && (source=='maeguana' || maturation>=0.1 || maeguana.collapsed);
 			}}).starving;
 			return starving.length ? starving[0].time : Infinity; //Sorted, so the first is the earliest
 		}
@@ -4220,7 +4225,9 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		//(x1): the 10% rule and its own spoil rate still apply.
 		var nursemult=$scope.maeguanamultiplier(maeguana);
 		var hasmaeguana=false;
-		if (maeguana && maeguana.stacks) {
+		//Folded away on the trough panel: no Maeguana, under-10% babies hand-fed (see above)
+		var handfed=!!(maeguana && maeguana.collapsed);
+		if (maeguana && maeguana.stacks && !handfed) {
 			for (var food in maeguana.stacks) {
 				if (maeguana.stacks[food]>0) hasmaeguana=true;
 			}
@@ -4414,7 +4421,9 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 				//from the trough panel, which always passes its Maeguana: the buffer estimates call
 				//this without one and keep the calculator's convention that under-10%
 				//babies are hand-fed, and the buffer estimates rely on that.
-				var troughok=maeguana===undefined || time>=simcreature.troughfrom;
+				//With the Maeguana section folded there is none, and under-10% babies are taken
+				//as hand-fed from the trough's food, as in the buffer estimates.
+				var troughok=maeguana===undefined || handfed || time>=simcreature.troughfrom;
 				var troughstack=-1, nursestack=-1, nursetype=null;
 				for (var k=0;k<simcreature.eats.length;k++) {
 					var stacktype=simcreature.eats[k];

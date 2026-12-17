@@ -35,7 +35,7 @@
 	</table>
 	</div>
 
-	<div class="tableheader slide" ng-class="{'dimmed': maeguana.collapsed}" ng-click="togglemaeguana()">Trough Calculator - Nursing Maeguana<span ng-show="maeguana.collapsed && maeguanaholdsfood()"> (holds food, still counted)</span></div>
+	<div class="tableheader slide" ng-class="{'dimmed': maeguana.collapsed}" ng-click="togglemaeguana()"><span class="tooltip">Trough Calculator - Nursing Maeguana<span ng-show="maeguana.collapsed">: none</span><span class="tooltiptext">Click to {{maeguana.collapsed ? 'add a nursing Maeguana. Without one, babies under 10% are taken as hand-fed from the trough\'s food.' : 'remove the Maeguana: its stacks are kept but not counted, and babies under 10% are taken as hand-fed from the trough\'s food.'}}</span></span></div>
 	<div class="tableslide" ng-hide="maeguana.collapsed">
 	<table>
 		<tr>
