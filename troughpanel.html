@@ -68,7 +68,7 @@
 			<td><input ng-model="troughcreature.maturation" ng-change="troughcreature.foodnow=null;troughcalc()" ng-model-options="{debounce: 300}" percentage type="number" step="0.1"></td>
 			<td><input ng-model="troughcreature.quantity" ng-change="troughcalc()" ng-model-options="{debounce: 300}" type="number"></td>
 			<td class="requirement"><input class="foodnow" ng-model="troughcreature.foodnow" ng-change="troughcalc()" ng-model-options="{debounce: 300}" type="number" min="0" placeholder="full"> / {{rowfoodcapacity(troughcreature) | number:0}}</td>
-			<td style="white-space: nowrap"><a class="panelbtn tooltip" ng-class="{'invfilled': rowhasinventory(troughcreature)}" ng-click="troughcreature.showinv=!troughcreature.showinv">inv {{troughcreature.showinv ? '&#9662;' : '&#9656;'}}<span class="tooltiptext">Food in each baby's own inventory. It eats that first, at any age (under 10% too), before any trough or Maeguana.</span></a><input type="button" ng-click="troughremovecreature(index)" value="Remove"></td>
+			<td style="white-space: nowrap"><a class="panelbtn tooltip" ng-class="{'invfilled': rowhasinventory(troughcreature)}" ng-click="troughcreature.showinv=!troughcreature.showinv">inv {{troughcreature.showinv ? '&#9662;' : '&#9656;'}}<span class="tooltiptext">Food in each baby's own inventory. Only that baby eats it, at any age (under 10% too). It takes whichever item is worth the least, wherever it is: the same food in the trough goes first, raw meat in its inventory before cooked meat in the trough.</span></a><input type="button" ng-click="troughremovecreature(index)" value="Remove"></td>
 		</tr>
 		<tr ng-repeat-end ng-if="troughcreature.showinv">
 			<td colspan="5" class="invrow">In each baby's inventory:

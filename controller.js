@@ -4475,8 +4475,14 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 				//With the Maeguana section folded there is none, and under-10% babies are taken
 				//as hand-fed from the trough's food, as in the buffer estimates.
 				var troughok=maeguana===undefined || handfed || time>=simcreature.troughfrom;
-				//Its own inventory comes before any trough or Maeguana; within it, the same
-				//lowest value / priority choice as between containers.
+				//Its own inventory is in the same choice as the trough and the Maeguana: one pass,
+				//lowest food value / priority wins, no own-inventory-first. The game looks at the
+				//containers around it first and its own inventory second, keeping the best so far
+				//and only replacing it with a strictly lower score - so on a tie the trough or
+				//Maeguana wins. Under 10% only troughs are skipped; the inventory never is. Decoded
+				//from ArkAscendedServer.exe build 27451074 (2026-12-17), chooser 0x145ba8fe0. Items
+				//with bPreventDinoAutoConsume (Mutagen, soups, ...) are never eaten from its own
+				//inventory; none of the foods here has it.
 				var invstack=null, invscore=Infinity;
 				for (var k=0;k<simcreature.inv.length;k++) {
 					var iv=simcreature.inv[k];
@@ -4527,11 +4533,12 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 					}
 				}
 
-				var item=null; //What it would eat now: its own inventory first
-				if (invstack) {
-					item={type: invstack.type, food: invstack.food, waste: invstack.waste, mult: 1, inv: invstack};
-				} else if (currentstack>-1) {
+				var item=null; //What it eats now
+				if (currentstack>-1) {
 					item={type: stacks[currentstack]['type'], food: stacks[currentstack]['food'], waste: stacks[currentstack]['waste'], mult: currentmult};
+				}
+				if (invstack && (!item || invscore<item.food*simcreature.foodmultipliers[item.type]*item.mult/(foodpriority[item.type] || 1))) {
+					item={type: invstack.type, food: invstack.food, waste: invstack.waste, mult: 1, inv: invstack};
 				}
 
 				if (item) {
