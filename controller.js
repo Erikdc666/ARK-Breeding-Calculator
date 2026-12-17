@@ -3802,6 +3802,20 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		return data ? babyfoodcapacity(bredfood(data), validatenumber(row.maturation, 0, 1)) : 0;
 	}
 
+	//A trough row's own-inventory fields: the foods that creature eats, in the game's order
+	$scope.rowfoods=function(row) {
+		var data=$scope.creatures[row.name];
+		if (!data) return [];
+		var list=$scope.foodlists[data.type];
+		return $scope.foodorder.filter(function(food) { return list.indexOf(food)>-1; });
+	}
+	$scope.rowhasinventory=function(row) {
+		for (var food in row.inventory || {}) {
+			if (row.inventory[food]>0) return true;
+		}
+		return false;
+	}
+
 	$scope.troughremovecreature=function(index) {
 		$scope.creaturelist.splice(index, 1);
 		$scope.troughupdatefoodtypes();
@@ -3880,6 +3894,11 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			//What the sim says it is holding by now, so the next estimate starts from
 			//there instead of from a full baby
 			row.foodnow=(row.maturation>=1 || !entered(result.foodleft[i])) ? null : Math.round(result.foodleft[i]);
+			if (result.inventory[i]) {
+				for (var food in result.inventory[i]) {
+					row.inventory[food]=result.inventory[i][food];
+				}
+			}
 		}
 		for (var food in $scope.troughstacks) {
 			$scope.troughstacks[food]=result.remaining.trough[food] || 0;
@@ -4204,6 +4223,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			wastemult, output;
 		$scope.iterations++;
 		foodorder=$scope.foodorder;
+		var invitems=0; //Items left in all the babies' own inventories together
 		troughcreatures=[];
 
 		if (creaturelist.length==0) {
@@ -4322,6 +4342,32 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 				newcreature.foods=$scope.foodlists[$scope.creatures[name].type];
 				newcreature.foodmultipliers=$scope.creatures[name].foodmultipliers;
 				newcreature.wastemultipliers=$scope.creatures[name].wastemultipliers;
+				//Food in each baby's own inventory (a row's inventory fields are per baby). Only
+				//that baby eats it, at any age - under 10% too - and it spoils at the tamed-dino
+				//rate. Kept per food as that baby's stacks; every baby of the group holds the same.
+				newcreature.inv=[];
+				var invrow=creaturelist[i].inventory || {};
+				for (var k=0; k<foodorder.length; k++) {
+					var invfood=foodorder[k];
+					if (!(invrow[invfood]>0) || newcreature.foods.indexOf(invfood)<0) {
+						continue;
+					}
+					var invsize=$scope.foods[invfood].stack, invstacks=[];
+					for (var n=0; n<Math.floor(invrow[invfood]); n++) {
+						invstacks.push(invsize);
+					}
+					var invpart=Math.floor(invsize*(invrow[invfood]-Math.floor(invrow[invfood])));
+					if (invpart>0) {
+						invstacks.push(invpart);
+					}
+					for (var n=0; n<invstacks.length; n++) {
+						invitems+=invstacks[n]*newcreature.count;
+					}
+					newcreature.inv.push({type: invfood, stacks: invstacks, cursor: 0,
+						food: $scope.foods[invfood].food, waste: $scope.foods[invfood].waste,
+						period: Math.ceil($scope.foods[invfood].spoil*dinospoilmult),
+						next: Math.ceil($scope.foods[invfood].spoil*dinospoilmult)});
+				}
 				//Which of the stack runs this creature can actually eat from, resolved once
 				//here instead of an indexOf against its food list per stack per tick.
 				newcreature.eats=[];
@@ -4357,6 +4403,11 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		for (i=0;i<stacktypes.length;i++) {
 			if (stacktypes[i].next<nextspoil) nextspoil=stacktypes[i].next;
 		}
+		for (i=0;i<troughcreatures.length;i++) {
+			for (j=0;j<troughcreatures[i].inv.length;j++) {
+				if (troughcreatures[i].inv[j].next<nextspoil) nextspoil=troughcreatures[i].inv[j].next;
+			}
+		}
 
 		//The panel follows every baby to adult (up to 30 days); the buffer estimates keep the
 		//original 3-day horizon.
@@ -4366,7 +4417,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		//spoiling after that is not a loss anyone pays. The buffer estimates measure how long the
 		//food lasts, so they keep running until it is gone.
 		var growing=1;
-		while (opts.duration ? time<opts.duration : ((totalstacks['all']>0 || reserves>0) && time<horizon && !(opts.survival && anystarved) && (growing>0 || maeguana===undefined))) {
+		while (opts.duration ? time<opts.duration : ((totalstacks['all']>0 || reserves>0 || invitems>0) && time<horizon && !(opts.survival && anystarved) && (growing>0 || maeguana===undefined))) {
 			time++;
 			growing=0;
 
@@ -4424,6 +4475,23 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 				//With the Maeguana section folded there is none, and under-10% babies are taken
 				//as hand-fed from the trough's food, as in the buffer estimates.
 				var troughok=maeguana===undefined || handfed || time>=simcreature.troughfrom;
+				//Its own inventory comes before any trough or Maeguana; within it, the same
+				//lowest value / priority choice as between containers.
+				var invstack=null, invscore=Infinity;
+				for (var k=0;k<simcreature.inv.length;k++) {
+					var iv=simcreature.inv[k];
+					while (iv.cursor<iv.stacks.length && iv.stacks[iv.cursor]<=0) {
+						iv.cursor++;
+					}
+					if (iv.cursor>=iv.stacks.length) {
+						continue;
+					}
+					var ivscore=iv.food*simcreature.foodmultipliers[iv.type]/(foodpriority[iv.type] || 1);
+					if (ivscore<invscore) {
+						invscore=ivscore;
+						invstack=iv;
+					}
+				}
 				var troughstack=-1, nursestack=-1, nursetype=null;
 				for (var k=0;k<simcreature.eats.length;k++) {
 					var stacktype=simcreature.eats[k];
@@ -4459,14 +4527,21 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 					}
 				}
 
-				if (currentstack>-1) {
-					foodmult=simcreature.foodmultipliers[stacks[currentstack]['type']]*currentmult;
-					wastemult=simcreature.wastemultipliers[stacks[currentstack]['type']];
+				var item=null; //What it would eat now: its own inventory first
+				if (invstack) {
+					item={type: invstack.type, food: invstack.food, waste: invstack.waste, mult: 1, inv: invstack};
+				} else if (currentstack>-1) {
+					item={type: stacks[currentstack]['type'], food: stacks[currentstack]['food'], waste: stacks[currentstack]['waste'], mult: currentmult};
+				}
+
+				if (item) {
+					foodmult=simcreature.foodmultipliers[item.type]*item.mult;
+					wastemult=simcreature.wastemultipliers[item.type];
 					//One item worth more than the baby can hold at all (a small baby on a boosted
 					//Maeguana item): the game eats it once the baby is under half full. The food
 					//is only clamped to the ADULT max on eating, then cut back to the baby's cap
 					//by the next baby-age update (every 4-64 s) - that snap-back is lost food.
-					var gain=stacks[currentstack]['food']*foodmult;
+					var gain=item.food*foodmult;
 					var overflow=0;
 					var fits=gain<=simcreature.hunger;
 					if (!fits && gain>cap && opts.stasis) {
@@ -4490,11 +4565,17 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 					if (fits) {
 						//One item per member, all from this food and source, moving on to the
 						//next stack of it as each one empties.
+						var taken=0, waste=item.waste;
+						if (item.inv) {
+							//Each baby of the group eats one item from its own inventory
+							taken=simcreature.count;
+							item.inv.stacks[item.inv.cursor]--;
+							invitems-=taken;
+						} else {
 						var runtype=null;
 						for (var k=0;k<simcreature.eats.length;k++) {
 							if (currentstack>=simcreature.eats[k].first && currentstack<=simcreature.eats[k].last) runtype=simcreature.eats[k];
 						}
-						var taken=0, waste=stacks[currentstack]['waste'];
 						while (taken<simcreature.count && runtype.cursor<=runtype.last) {
 							var st=stacks[runtype.cursor];
 							if (st['stacksize']<=0) {
@@ -4518,11 +4599,13 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 							var unfed=Object.assign({}, simcreature);
 							unfed.count=simcreature.count-taken;
 							unfed.resume=true;
+							unfed.inv=simcreature.inv.map(function(iv) { return Object.assign({}, iv, {stacks: iv.stacks.slice()}); });
 							simcreature.count=taken;
 							troughcreatures.splice(i+1, 0, unfed);
 						}
-						times[$scope.creatures[simcreature.name].type]=time;
 						runtype.eaten=(runtype.eaten || 0)+taken;
+						}
+						times[$scope.creatures[simcreature.name].type]=time;
 						eatenfood+=taken;
 						//The part above the baby's cap is not counted as loss: it was eaten, and
 						//Loss is about spoilage (and cooking), as in the original calculator.
@@ -4578,6 +4661,26 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 						stacktype.next+=stacktype.period;
 					}
 					if (stacktype.next<nextspoil) nextspoil=stacktype.next;
+				}
+				//The babies' own inventories: one item per stack per spoil time, in every baby
+				for (var c2=0;c2<troughcreatures.length;c2++) {
+					var tc=troughcreatures[c2];
+					for (var k=0;k<tc.inv.length;k++) {
+						var iv=tc.inv[k];
+						if (iv.next<=time) {
+							for (var n=iv.cursor;n<iv.stacks.length;n++) {
+								if (iv.stacks[n]>0) {
+									iv.stacks[n]--;
+									spoiledfood+=tc.count;
+									spoiledpoints+=iv.food*tc.count;
+									wastedpoints+=iv.waste*tc.count;
+									invitems-=tc.count;
+								}
+							}
+							iv.next+=iv.period;
+						}
+						if (iv.next<nextspoil) nextspoil=iv.next;
+					}
 				}
 			}
 
@@ -4652,7 +4755,26 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			remaining[stacktypes[i].nursing ? 'maeguana' : 'trough'][stacktypes[i].name]=Math.round(items/$scope.foods[stacktypes[i].name].stack*1000)/1000;
 		}
 
+		//What each row's babies still hold in their own inventory, in stacks per baby
+		var inventory={};
+		for (i=0;i<troughcreatures.length;i++) {
+			var c=troughcreatures[i];
+			if (!c.inv.length) continue;
+			var held={};
+			for (j=0;j<c.inv.length;j++) {
+				var items=0;
+				for (var n=0;n<c.inv[j].stacks.length;n++) items+=Math.max(0, c.inv[j].stacks[n]);
+				held[c.inv[j].type]=Math.round(items/$scope.foods[c.inv[j].type].stack*1000)/1000;
+			}
+			if (!inventory[c.row]) {
+				inventory[c.row]=held;
+			} else {
+				for (var f in held) inventory[c.row][f]=Math.min(inventory[c.row][f], held[f]);
+			}
+		}
+
 		output={
+			inventory: inventory,
 			starving: starving,
 			foodleft: foodleft,
 			remaining: remaining,

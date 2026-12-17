@@ -292,6 +292,20 @@
 		.panelbtn:hover {
 			opacity: 1;
 		}
+		/* A trough row's own-inventory toggle and fields */
+		.panelbtn.invfilled {
+			color: #b9f6ca;
+			opacity: 1;
+		}
+		.invrow {
+			text-align: left;
+			font-size: 90%;
+		}
+		.invfield {
+			display: inline-block;
+			margin: 2px 10px 2px 0;
+			white-space: nowrap;
+		}
 		/* While dragging: the column being moved, and the edge it will land against. */
 		.panelcolumn.dragging {
 			opacity: 0.4;
