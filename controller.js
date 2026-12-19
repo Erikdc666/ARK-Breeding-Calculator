@@ -985,6 +985,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		
 		"Crystal Wyvern": { //Food Check - Primal Crystal 350 Food Value - need more Tests!?
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "CrystalWyvern",
 			basefoodrate: 0.000185,
 			babyfoodrate: 19.25,
@@ -1426,6 +1427,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Gargantar: { //ASA Dragontopia (internal name GasBagRhino). Values from the game files, build 25636863. Eats what a Rock Elemental eats; Sulfur and Clay are worth 25 to it, Stone 50
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Gargantar",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -1457,6 +1459,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Gigadesmodus: { //
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -1704,6 +1707,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		
 		Khoron: { //ASA Dragontopia (internal name DracoHydra). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -1718,6 +1722,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Lumina: { //ASA Dragontopia - cold dragon, warm twin is Umbra
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -1761,6 +1766,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		
 		Maewing: { // Maeguana Uses Maewing values
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.010000,
 			babyfoodrate: 25.5,
@@ -2038,6 +2044,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		
 		Nanuqo: { //ASA Dragontopia - ice dragon (internal name ClassicDragon_Ice). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -2325,6 +2332,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Pyraxus: { //ASA Dragontopia - fire dragon (internal name ClassicDragon_Fire). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -2357,6 +2365,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Qilin: { //ASA Dragontopia. Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Herbivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -2444,6 +2453,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		
 		"Rock Drake": { //Food Check - Nameless Venom 400 Food Value - need more Tests!?
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "RockDrake",
 			basefoodrate: 0.000185,
 			babyfoodrate: 25.5,
@@ -2546,6 +2556,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Silvanor: { //ASA Dragontopia - grass dragon (internal name ClassicDragon_Grass). Its settings zero out every meat: a herbivore. Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Herbivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -2776,6 +2787,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Umbra: { //ASA Dragontopia - warm dragon, cold twin is Lumina
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -2819,6 +2831,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Vitryon: { //ASA Dragontopia - crystal dragon (internal name ClassicDragon_Crystal). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -2847,6 +2860,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		
 		Voidwyrm: { //NEW Food Check - Mutagen 1000 Food Value - need more Tests!?
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -2875,6 +2889,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		
 		Wyvern: { //Food Check - Wyvern Milk 1200 Food Value - need more Tests!?
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Wyvern",
 			basefoodrate: 0.000185,
 			babyfoodrate: 22.5,
@@ -2889,6 +2904,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 		Xeranox: { //ASA Dragontopia (internal name XWing). Values from the game files, build 27425485. Mating needs the Draconic Bond > Allow Mating skill
 			birthtype: "Incubation",
+			babymaxpercent: 0.25, //Newborn food cap: 25% of adult, not the usual 10%
 			type: "Carnivore",
 			basefoodrate: 0.000185,
 			babyfoodrate: 13.0,
@@ -3255,7 +3271,11 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 	//intercept of a tenth of the adult stat. (The readings sit a constant 3.6 above
 	//3000*(0.1+0.9m); a constant offset rather than a proportional one, and 3003.6 is not a
 	//value a Rex food stat can take, since it moves in steps of 10% of base. 0.12%, ignored.)
-	var babyfoodfloor=0.1;
+	//A newborn's Food cap as a share of its adult Food (BabyMaxHealthPercent on the status
+	//component; it caps health too). 0.1 unless the species sets it, e.g. wyverns 0.25.
+	function babyfloor(creaturedata) {
+		return creaturedata.babymaxpercent || 0.1;
+	}
 
 	//Food stat of a bred creature with no points in Food. Bred means 100% taming
 	//effectiveness, so the species' tamed bonus applies in full: a Cosmo's 450 is 517.5.
@@ -3263,8 +3283,8 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		return creaturedata.food*(1+(creaturedata.foodtamed || 0));
 	}
 
-	function babyfoodcapacity(adultfood, maturation) {
-		return adultfood*(babyfoodfloor+(1-babyfoodfloor)*maturation);
+	function babyfoodcapacity(adultfood, maturation, floor) {
+		return adultfood*(floor+(1-floor)*maturation);
 	}
 
 	//A number typed into a "Food now" field; an empty field (the baby is full) is not one
@@ -3274,7 +3294,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 
 	//Food the creature is holding right now: what Food now says, or full when that is empty
 	function carriedfood(creature) {
-		creature.foodcapacity=babyfoodcapacity(creature.finalfood, creature.maturationprogress);
+		creature.foodcapacity=babyfoodcapacity(creature.finalfood, creature.maturationprogress, creature.babyfloor);
 		return entered(creature.foodnow) ? validatenumber(creature.foodnow, 0, creature.foodcapacity) : creature.foodcapacity;
 	}
 
@@ -3380,6 +3400,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		creature.finalweight=creaturedata.weight;
 		creature.currentweight=0;
 		creature.finalfood=bredfood(creaturedata);
+		creature.babyfloor=babyfloor(creaturedata);
 		creature.foodnow=null; //Another creature: what the last one was holding says nothing
 		creature.currentfood=0;
 		creature.maxfoodrate=creaturedata.basefoodrate*creaturedata.babyfoodrate*creaturedata.extrababyfoodrate*$scope.settings.consumptionspeed;
@@ -3406,6 +3427,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		creature.finalweight=creaturedata.weight;
 		creature.currentweight=0;
 		creature.finalfood=bredfood(creaturedata);
+		creature.babyfloor=babyfloor(creaturedata);
 		creature.foodnow=null; //Another creature: what the last one was holding says nothing
 		creature.currentfood=0;
 		creature.desiredbabybuffer=30;
@@ -3628,7 +3650,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 		estimate=estimate/food.food;
 		/* stacklist[foodname]=estimate/food.stack; */ //hang and crash
 		creaturelist[0]['maturation']=creature.maturationprogress;
-		creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, creature.maturationprogress);
+		creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, creature.maturationprogress, creature.babyfloor);
 		creature.foodtofinishbaby="N/A";
 		var troughdata=$scope.troughsim(creaturelist, stacklist, $scope.troughtypes['Normal']);
 		while(creature.maturationprogress>creature.lasthandfeedmaturation && troughdata['time']<creature.maturationtime*(0.1-creature.maturationprogress)) {
@@ -3675,18 +3697,18 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			estimate+=0.01;
 			stacklist[foodname]=creature.finalweight*estimate/food.weight/food.stack;
 			creaturelist[0]['maturation']=estimate;
-			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate);
+			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate, creature.babyfloor);
 		}
 		while (estimate>0 && $scope.troughsim(creaturelist, stacklist, $scope.troughtypes['Normal'])['time']>creature.maturationtime*(0.1-estimate)) {
 			estimate-=0.001;
 			stacklist[foodname]=creature.finalweight*estimate/food.weight/food.stack;
 			creaturelist[0]['maturation']=estimate;
-			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate);
+			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate, creature.babyfloor);
 		}
 		estimate+=0.001;
 		stacklist[foodname]=creature.finalweight*estimate/food.weight/food.stack;
 		creaturelist[0]['maturation']=estimate;
-		creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate);
+		creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate, creature.babyfloor);
 		creature.maxbabybuffer=$scope.troughsim(creaturelist, stacklist, $scope.troughtypes['Normal'])['time'];
 		creature.lasthandfeed=Math.max(0, creature.maturationtime*(estimate-creature.maturationprogress));
 		creature.lasthandfeedmaturation=estimate;
@@ -3732,18 +3754,18 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 			estimate+=0.01;
 			stacklist[foodname]=creature.finalweight*estimate/food.weight/food.stack;
 			creaturelist[0]['maturation']=estimate;
-			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate);
+			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate, creature.babyfloor);
 		}
 		while (estimate>0 && $scope.troughsim(creaturelist, stacklist, $scope.troughtypes['Normal'])['time']>creature.desiredbabybuffer*60) {
 			estimate-=0.001;
 			stacklist[foodname]=creature.finalweight*estimate/food.weight/food.stack;
 			creaturelist[0]['maturation']=estimate;
-			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate);
+			creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate, creature.babyfloor);
 		}
 		estimate+=0.001;
 		stacklist[foodname]=creature.finalweight*estimate/food.weight/food.stack;
 		creaturelist[0]['maturation']=estimate;
-		creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate);
+		creaturelist[0]['currentfood']=babyfoodcapacity(creature.finalfood, estimate, creature.babyfloor);
 		creature.timeuntildesiredbabybuffer=Math.max(0, creature.maturationtime*(estimate-creature.maturationprogress));
 		creature.timeuntildesiredbabybuffermaturation=estimate;
 		//alert("Desired buffer "+$scope.iterations);
@@ -3799,7 +3821,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 	//What a baby in this trough row holds when full, shown next to its Food now field
 	$scope.rowfoodcapacity=function(row) {
 		var data=$scope.creatures[row.name];
-		return data ? babyfoodcapacity(bredfood(data), validatenumber(row.maturation, 0, 1)) : 0;
+		return data ? babyfoodcapacity(bredfood(data), validatenumber(row.maturation, 0, 1), babyfloor(data)) : 0;
 	}
 
 	//A trough row's own-inventory fields: the foods that creature eats, in the game's order
@@ -4329,8 +4351,9 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 				newcreature.dryat=-1;
 				//Food cap and the 10% trough threshold as straight lines in sim time, so the
 				//per-second loop does a multiply-add instead of calling out.
-				newcreature.capbase=babyfoodcapacity(newcreature.adultfood, newcreature.maturation);
-				newcreature.capslope=newcreature.adultfood*(1-babyfoodfloor)/newcreature.maturationtime;
+				newcreature.babyfloor=babyfloor($scope.creatures[name]);
+				newcreature.capbase=babyfoodcapacity(newcreature.adultfood, newcreature.maturation, newcreature.babyfloor);
+				newcreature.capslope=newcreature.adultfood*(1-newcreature.babyfloor)/newcreature.maturationtime;
 				if (entered(creaturelist[i].foodnow)) {
 					//A trough row with Food now filled in: it starts that far below full
 					newcreature.hunger=newcreature.capbase-validatenumber(creaturelist[i].foodnow, 0, newcreature.capbase);
@@ -4722,7 +4745,7 @@ var breedingController=angular.module('breedingControllers', []).controller('bre
 					hunger+=rate*60;
 					rate-=c.foodratedecay*60;
 					t+=60;
-					var capnow=babyfoodcapacity(c.adultfood, Math.min(1, c.maturation+t/c.maturationtime));
+					var capnow=babyfoodcapacity(c.adultfood, Math.min(1, c.maturation+t/c.maturationtime), c.babyfloor);
 					if (hunger>=capnow) {
 						if (opts.counts && !opts.counts(c, c.maturation+t/c.maturationtime)) {
 							hunger=capnow;
