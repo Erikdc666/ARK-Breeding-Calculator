@@ -318,9 +318,11 @@
 		}
 
 		/* Trough columns are wider than creature columns: every food row carries a number
-		   input plus its "(needs N, +M)" note, which should stay on one line. */
+		   input plus its "(needs N, +M)" note, which should stay on one line. 540px is the
+		   least; past that the column takes its content's width. A fixed 540px let the
+		   creature table (Food now, inv and Remove) stick out over the next column. */
 		.troughcolumn {
-			flex: 0 0 540px;
+			flex: 0 0 auto;
 			min-width: 540px;
 		}
 		.requirement {
